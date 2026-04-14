@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Moto Diário · Samuel, Luan & Kaio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- TELA INICIAL / LISTA DE USUÁRIOS -->
+        <div id="homeScreen" class="screen">
+            <h1 class="main-title">🏍️ MOTO DIÁRIO</h1>
+            
+            <!-- Quadradinho com total -->
+            <div class="total-box">
+                <div class="total-label">TOTAL DE CORRIDAS</div>
+                <div class="total-value" id="totalCounter">0</div>
+            </div>
+
+            <div class="user-grid">
+                <!-- Samuel -->
+                <div class="user-card" data-user="samuel">
+                    <div class="user-card-content">
+                        <div class="moto-icon">🤓</div>
+                        <div class="counter-large" id="counterDisplay-samuel">0</div>
+                        <div class="user-name">Samuel</div>
+                    </div>
+                </div>
+                <!-- Luan -->
+                <div class="user-card" data-user="luan">
+                    <div class="user-card-content">
+                        <div class="moto-icon">🧐</div>
+                        <div class="counter-large" id="counterDisplay-luan">0</div>
+                        <div class="user-name">Luan</div>
+                    </div>
+                </div>
+                <!-- Kaio -->
+                <div class="user-card" data-user="kaio">
+                    <div class="user-card-content">
+                        <div class="moto-icon">😎</div>
+                        <div class="counter-large" id="counterDisplay-kaio">0</div>
+                        <div class="user-name">Kaio</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TELA DE PERFIL -->
+        <div id="profileScreen" class="screen hidden">
+            <div class="profile-container">
+                <div class="profile-avatar" id="profileAvatar">🤓</div>
+                <div class="profile-name" id="profileUserName">Samuel</div>
+                <div class="profile-counter-wrapper">
+                    <div class="profile-counter-label">vezes que andou</div>
+                    <div class="profile-counter" id="profileCounter">0</div>
+                </div>
+                
+                <!-- Botões de + e - -->
+                <div class="counter-controls">
+                    <button class="btn btn-control" id="decrementBtn">
+                        <span>−</span>
+                    </button>
+                    <button class="btn btn-primary" id="incrementBtn">
+                        <span>🏁</span> Andei de moto hoje
+                    </button>
+                </div>
+                
+                <button class="btn btn-secondary" id="logoutBtn">
+                    ← Voltar ao início
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
