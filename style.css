@@ -79,6 +79,13 @@ body {
     text-shadow: 0 0 20px #4aa0ff;
 }
 
+.sync-indicator {
+    font-size: 0.7rem;
+    opacity: 0.6;
+    margin-top: 0.5rem;
+    letter-spacing: 1px;
+}
+
 /* ---------- CARDS DE USUÁRIO ---------- */
 .user-grid {
     display: grid;

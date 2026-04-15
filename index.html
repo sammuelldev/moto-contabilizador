@@ -8,18 +8,17 @@
 </head>
 <body>
     <div id="app">
-        <!-- TELA INICIAL / LISTA DE USUÁRIOS -->
+        <!-- TELA INICIAL -->
         <div id="homeScreen" class="screen">
             <h1 class="main-title">🏍️ MOTO DIÁRIO</h1>
             
-            <!-- Quadradinho com total -->
             <div class="total-box">
                 <div class="total-label">TOTAL DE CORRIDAS</div>
                 <div class="total-value" id="totalCounter">0</div>
+                <div class="sync-indicator" id="syncStatus">⚡ conectando...</div>
             </div>
 
             <div class="user-grid">
-                <!-- Samuel -->
                 <div class="user-card" data-user="samuel">
                     <div class="user-card-content">
                         <div class="moto-icon">🤓</div>
@@ -27,7 +26,6 @@
                         <div class="user-name">Samuel</div>
                     </div>
                 </div>
-                <!-- Luan -->
                 <div class="user-card" data-user="luan">
                     <div class="user-card-content">
                         <div class="moto-icon">🧐</div>
@@ -35,7 +33,6 @@
                         <div class="user-name">Luan</div>
                     </div>
                 </div>
-                <!-- Kaio -->
                 <div class="user-card" data-user="kaio">
                     <div class="user-card-content">
                         <div class="moto-icon">😎</div>
@@ -56,11 +53,8 @@
                     <div class="profile-counter" id="profileCounter">0</div>
                 </div>
                 
-                <!-- Botões de + e - -->
                 <div class="counter-controls">
-                    <button class="btn btn-control" id="decrementBtn">
-                        <span>−</span>
-                    </button>
+                    <button class="btn btn-control" id="decrementBtn">−</button>
                     <button class="btn btn-primary" id="incrementBtn">
                         <span>🏁</span> Andei de moto hoje
                     </button>
@@ -73,6 +67,33 @@
         </div>
     </div>
 
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+        import { getFirestore, doc, setDoc, onSnapshot, getDoc } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+        
+        // Suas credenciais do Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDlwjTTPp2GYRQ4GpFW4i0YVFUJ832KZAM",
+            authDomain: "motocontabilizer.firebaseapp.com",
+            projectId: "motocontabilizer",
+            storageBucket: "motocontabilizer.firebasestorage.app",
+            messagingSenderId: "728279236866",
+            appId: "1:728279236866:web:a63b8d389301a9ed8b821b"
+        };
+        
+        // Inicializa Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        
+        // Disponibiliza globalmente
+        window.firebaseDB = db;
+        window.firebaseHelpers = { doc, setDoc, onSnapshot, getDoc };
+        
+        console.log('✅ Firebase conectado!');
+        document.getElementById('syncStatus').textContent = '⚡ online';
+    </script>
+    
     <script src="script.js"></script>
 </body>
 </html>
